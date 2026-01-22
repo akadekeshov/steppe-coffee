@@ -120,11 +120,26 @@ function IntroSection() {
   }, [variantFrames.length]);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setFileIndex((prev) => (prev + 1) % fileFrames.length);
-    }, 1500);
-    return () => clearInterval(interval);
-  }, [fileFrames.length]);
+  const interval = setInterval(() => {
+    setFileIndex((prev) => (prev + 1) % fileFrames.length);
+  }, 1500);
+     return () => clearInterval(interval);
+      }, [fileFrames.length]);
+        useEffect(() => {
+            const elements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver(
+              (entries) => {
+              entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                                  entry.target.classList.add('is-visible');
+                                          observer.unobserve(entry.target);
+                                                  }
+                                                        });
+                                                            },
+                                                                  { threshold: 0.2 },
+                                                                    );
+                                                                        elements.forEach((el) => observer.observe(el));
+                                                                            return () => observer.disconnect();  }, []);
   const backGradient = useMemo(
     () => `url(${encodeURI('/steppe/фон.png')})`,
     [],
@@ -143,7 +158,7 @@ function IntroSection() {
       <div className="px-4 py-10 md:px-10 md:py-12">
         <div className="rounded-[28px] p-6 md:p-10">
           <div className="mx-auto max-w-[1400px]">
-            <div className="grid grid-cols-1 items-center gap-10 md:flex md:items-center md:gap-10">
+            <div className="grid grid-cols-1 items-center gap-10 md:flex items-center md:gap-10">
               <div className="w-full rounded-2xl border border-white/70 bg-white/30 p-6 backdrop-blur-sm md:flex-1 md:p-8">
                 <h2 className="mb-3 text-base font-semibold uppercase tracking-wide text-black/80 md:text-lg">
                   Steppe Coffee
@@ -172,7 +187,7 @@ function IntroSection() {
 
 
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="reveal mt-10 grid gap-6 grid-cols-2">
             <div>
               <h3 className="mb-4 text-center text-2xl font-semibold uppercase tracking-[0.2em] text-black/70">
                 до
@@ -200,7 +215,7 @@ function IntroSection() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr,1.1fr] lg:items-stretch">
+          <div className="reveal mt-10 grid gap-6 grid-cols-[0.9fr,1.1fr] items-stretch">
             <div className="overflow-hidden rounded-[28px]">
               <img
                 src={encodeURI('/steppe/телефон.png')}
@@ -277,7 +292,7 @@ function IntroSection() {
           </div>
 
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-5 md:items-stretch">
+          <div className="reveal mt-10 grid grid-cols-1 gap-6 md:grid-cols-5 items-stretch">
             <div className="min-w-0 md:col-span-3 flex flex-col gap-5">
               
               <div
@@ -318,7 +333,7 @@ function IntroSection() {
           </div>
 
           
-          <div className="mt-10 grid gap-6 md:grid-cols-5 md:items-stretch md:min-h-[320px]">
+          <div className="reveal mt-10 grid gap-6 md:grid-cols-5 items-stretch md:min-h-[320px]">
             <div className="min-w-0 md:col-span-2">
               <div
                 className="
@@ -351,7 +366,7 @@ function IntroSection() {
           </div>
 
 
-          <div className="mt-10 grid gap-6 md:grid-cols-12 md:items-center">
+          <div className="reveal mt-10 grid gap-6 md:grid-cols-12 items-center">
             <div className="min-w-0 overflow-hidden rounded-[24px] md:col-span-5">
               <img
                 src={posterFrames[posterIndex]}
@@ -365,7 +380,7 @@ function IntroSection() {
           </div>
 
 
-          <div className="mt-10 grid gap-6 md:grid-cols-12 md:items-center">
+          <div className="reveal mt-10 grid gap-6 md:grid-cols-12 items-center">
             <div className="min-w-0 rounded-2xl border border-white/70 bg-white/30 p-5 text-sm leading-relaxed text-black/80 md:col-span-7 md:p-6 md:text-base">
               {printText}
             </div>
@@ -380,7 +395,7 @@ function IntroSection() {
           </div>
 
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="reveal mt-10 grid gap-6 grid-cols-2">
             <div className="overflow-hidden rounded-[24px] border border-white/70 bg-white/30">
               <img
                 src={encodeURI('/steppe/стикер.jpg')}
@@ -397,14 +412,14 @@ function IntroSection() {
             </div>
           </div>
 
-          <div className="mt-10 rounded-[24px] border border-white/70  p-6 text-center text-sm leading-relaxed text-black/80 md:p-8 md:text-base">
+          <div className="reveal mt-10 rounded-[24px] border border-white/70  p-6 text-center text-sm leading-relaxed text-black/80 md:p-8 md:text-base">
             <h3 className="mb-3 text-2xl font-semibold uppercase tracking-[0.2em] text-black/70">
               Итоги
             </h3>
             <p>{summaryText}</p>
           </div>
 
-          <div className="mt-10 overflow-hidden rounded-[24px] border border-white/70 bg-white/30">
+          <div className="reveal mt-10 overflow-hidden rounded-[24px] border border-white/70 bg-white/30">
             <img
               src={fileFrames[fileIndex]}
               alt="Steppe files"
@@ -418,3 +433,6 @@ function IntroSection() {
 }
 
 export default IntroSection;
+
+
+

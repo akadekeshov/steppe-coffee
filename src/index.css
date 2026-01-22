@@ -1,10 +1,9 @@
 ﻿@import "tailwindcss";
 
-/* вњ… F37 Ginger Cyrillic Variable Font */
 @font-face {
   font-family: 'F37 Ginger Cyrillic';
   src: url('/fonts/F37GingerCyrillic-VF.ttf') format('truetype');
-  font-weight: 100 900; /* Р’РђР–РќРћ РґР»СЏ variable font */
+  font-weight: 100 900; 
   font-style: normal;
   font-display: swap;
 }
@@ -25,3 +24,23 @@ img {
   display: block;
 }
 
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 600ms ease, transform 600ms ease;
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
