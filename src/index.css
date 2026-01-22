@@ -1,0 +1,27 @@
+﻿@import "tailwindcss";
+
+/* вњ… F37 Ginger Cyrillic Variable Font */
+@font-face {
+  font-family: 'F37 Ginger Cyrillic';
+  src: url('/fonts/F37GingerCyrillic-VF.ttf') format('truetype');
+  font-weight: 100 900; /* Р’РђР–РќРћ РґР»СЏ variable font */
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color: #111111;
+  background-color: #ffffff;
+  font-family: 'F37 Ginger Cyrillic', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
